@@ -18,6 +18,7 @@ from app.services.seismic_survey import SeismicSurveyService
 from app.services.parameter_stat import ParameterStatService
 from app.services.survey_report import SurveyReportService
 from app.services.quality_check import QualityCheckService
+from app.services.rectify_item import RectifyItemService
 from app.services.equipment_calib import EquipmentCalibService
 from app.services.data_archive import DataArchiveService
 
@@ -38,6 +39,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "parameter_stat": ParameterStatService(),
     "survey_report": SurveyReportService(),
     "quality_check": QualityCheckService(),
+    "rectify_item": RectifyItemService(),
     "equipment_calib": EquipmentCalibService(),
     "data_archive": DataArchiveService(),
 }

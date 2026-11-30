@@ -70,6 +70,29 @@
       </tbody>
     </table></div>
 
+    <section v-if="meta.ledger" class="ledger" data-testid="rectify-ledger">
+      <h3>{{ meta.ledger.title }}</h3>
+      <div class="table-scroll"><table class="data-table">
+        <thead>
+          <tr>
+            <th v-for="column in meta.fields" :key="column">{{ column }}</th>
+            <th>当前状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in ledgerRows" :key="`ledger-${row.id}`" :data-testid="`ledger-row-${row.id}`">
+            <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
+            <td>{{ row.status }}</td>
+          </tr>
+          <tr v-if="!ledgerRows.length">
+            <td :colspan="meta.fields.length + 1" class="empty-state">
+              暂无已核销事项，复查通过后进入{{ meta.ledger.title }}
+            </td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
         <h3>登记{{ meta.entity }}</h3>
@@ -128,6 +151,9 @@ const statusSummary = computed(() =>
     status,
     count: rows.value.filter((row) => String(row.status) === status).length,
   })),
+)
+const ledgerRows = computed(() =>
+  meta.ledger ? rows.value.filter((row) => String(row.status) === meta.ledger!.status) : [],
 )
 
 function resetFilters() {
